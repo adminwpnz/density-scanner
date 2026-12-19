@@ -41,7 +41,7 @@ async def get_top_symbols(client: httpx.AsyncClient) -> list[tuple[str, str, str
         try:
             r = await client.get(f"{BYBIT_V5}/tickers", params={"category": cat})
             if r.status_code == 200:
-                items = [x for x in r.json().get("result", {}).get("list", []) if x["symbol"].endswith("USDT")]
+                items = [x for x in r.json().get("data", []) if x["instId"].endswith("-USDT") or x["instId"].endswith("-USDT-SWAP")]
                 items.sort(key=lambda x: float(x.get("turnover24h", 0)), reverse=True)
                 for x in items[:20]:
                     targets.append(("bybit", mk, x["symbol"], float(x["lastPrice"])))
