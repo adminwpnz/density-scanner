@@ -200,7 +200,7 @@ async def scanner_loop():
             except Exception:
                 pass
 
-            await asyncio.sleep(5)
+            await asyncio.sleep(10)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
