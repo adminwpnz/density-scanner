@@ -14,7 +14,9 @@ OKX_V5 = "https://" + "www.okx" + ".com/api/v5/market"
 STABLE_BASES = {
     "USDC", "RLUSD", "FDUSD", "USDE", "TUSD", "DAI",
     "BUSD", "USD1", "USDP", "PYUSD", "EURC", "EURI", "U",
+    "XAU", "XAG", "XPT", "XPD", "PAXG", "XAUT", "GOLD", "SILVER", "KAU", "KAG",
 }
+
 
 wall_first_seen: dict[str, float] = {}
 walls_by_pair: dict[str, list[dict]] = {}
