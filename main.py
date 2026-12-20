@@ -232,7 +232,19 @@ async def get_densities(min_usd: float = 100000):
             item["age_sec"] = int(now - item["first_seen"])
             out.append(item)
     return {"walls": out[:1000]}
+from fastapi import Request, Response
 
+@app.api_route("/bi-proxy/{kind}/{path:path}", methods=["GET"])
+async def bi_proxy(kind: str, path: str, request: Request):
+    base = BINANCE_F if kind == "f" else BINANCE_S
+    url = f"{base}/{path}"
+    async with httpx.AsyncClient(timeout=12.0) as client:
+        r = await client.get(url, params=dict(request.query_params))
+        return Response(
+            content=r.content,
+            status_code=r.status_code,
+            media_type="application/json",
+        )
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("main:app", host="0.0.0.0", port=int(os.environ.get("PORT", 8000)))
