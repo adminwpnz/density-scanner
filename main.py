@@ -31,7 +31,7 @@ def is_valid_usdt(sym: str) -> bool:
 
 async def get_all_targets(client: httpx.AsyncClient) -> list[tuple[str, str, str, float, float]]:
     targets = []
-    min_vol = 2_000_000
+    min_vol = 300_000
 
     try:
         r = await client.get(f"{BINANCE_F}/ticker/24hr")
@@ -98,7 +98,7 @@ async def scanner_loop():
                 rest = targets[35:]
                 batch = list(hot)
                 if rest:
-                    chunk = rest[cursor : cursor + 55]
+                    chunk = rest[cursor : cursor + 90]
                     if len(chunk) < 55:
                         chunk += rest[: 55 - len(chunk)]
                     cursor = (cursor + 55) % len(rest)
@@ -229,7 +229,7 @@ async def get_densities(min_usd: float = 100000):
             item = dict(w)
             item["age_sec"] = int(now - item["first_seen"])
             out.append(item)
-    return {"walls": out[:300]}
+    return {"walls": out[:800]}
 
 if __name__ == "__main__":
     import uvicorn
